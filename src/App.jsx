@@ -12,9 +12,9 @@ import { supabase } from './supabaseClient';
 // === CONFIGURATION & MOCK DATA ===
 
 const TESTIMONIALS = [
-  { name: "Budi Santoso", role: "Content Creator", text: "Proses cepat banget! Gak sampai 5 menit Canva Pro langsung aktif di akun pribadi saya. Recommended parah.", rating: 5 },
-  { name: "Siti Aminah", role: "Mahasiswa", text: "Awalnya ragu karena harganya murah banget, ternyata beneran legal dan masuk family plan. Garansinya juga aktif.", rating: 5 },
-  { name: "Reza Pahlevi", role: "Freelance Designer", text: "Udah langganan 3 kali disini untuk perpanjang Adobe dan Canva. Admin responsif jam 11 malam tetep dibalas.", rating: 5 },
+  { name: "Reza A.", role: "Content Creator", text: "Proses cepat banget! Gak sampai 5 menit Canva Pro langsung aktif di akun pribadi saya. Recommended parah.", rating: 5 },
+  { name: "Dedy", role: "Mahasiswa", text: "Awalnya ragu karena harganya murah banget, ternyata beneran legal dan masuk family plan. Garansinya juga aktif.", rating: 5 },
+  { name: "Hermon", role: "Freelance Designer", text: "Udah langganan 3 kali disini untuk perpanjang Adobe dan Canva. Admin responsif jam 11 malam tetep dibalas.", rating: 5 },
 ];
 
 const FAQS = [
