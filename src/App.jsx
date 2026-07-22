@@ -156,8 +156,11 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
 
   const handleSaveSettings = async () => {
     setSettings(localSettings);
-    const { error } = await supabase.from('settings').update(localSettings).eq('id', 1);
-    if (error) alert('Gagal menyimpan pengaturan ke database!');
+  const { error } = await supabase.from('settings').update(localSettings).eq('id', 1);
+  if (error) {
+    console.error("DEBUG SUPABASE ERROR:", error); // Buka inspect element -> console
+    alert('Gagal menyimpan pengaturan ke database!');
+  }
     else alert('Pengaturan berhasil disimpan dan live!');
   };
 
@@ -307,11 +310,15 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
                   <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Pengaturan Umum</h3>
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Nomor WhatsApp Admin (62xxx)</label>
-                    <input type="text" value={localSettings.whatsappNumber} onChange={e => setLocalSettings({...localSettings, whatsappNumber: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
+                    <input 
+                      type="text" 
+                      value={localSettings.whatsappnumber} // <-- Ubah ke huruf kecil
+                      onChange={e => setLocalSettings({...localSettings, whatsappnumber: e.target.value})} // <-- Ubah ke huruf kecil
+                      className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" 
+                    />
                   </div>
-                  <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Pesan WA Default (Produk Biasa)</label>
-                    <textarea rows="2" value={localSettings.defaultMessage} onChange={e => setLocalSettings({...localSettings, defaultMessage: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none"></textarea>
+                    <textarea rows="2" value={localSettings.defaultmessage} onChange={e => setLocalSettings({...localSettings, defaultmessage: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none"></textarea>
                   </div>
                </div>
 
@@ -321,11 +328,11 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
                   </h3>
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Judul Promo</label>
-                    <input type="text" value={localSettings.promoTitle} onChange={e => setLocalSettings({...localSettings, promoTitle: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
+                    <input type="text" value={localSettings.promotitle} onChange={e => setLocalSettings({...localSettings, promotitle: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
                   </div>
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Deskripsi Promo</label>
-                    <textarea rows="2" value={localSettings.promoDesc} onChange={e => setLocalSettings({...localSettings, promoDesc: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none"></textarea>
+                    <textarea rows="2" value={localSettings.promodesc} onChange={e => setLocalSettings({...localSettings, promodesc: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none"></textarea>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -427,13 +434,13 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [currentView, setCurrentView] = useState('store'); 
   
-  const [settings, setSettings] = useState({
-    whatsappNumber: "6282150246420",
-    defaultMessage: "Halo Admin SolusiLokal.ID, saya ingin pesan *{product}*. Tolong diproses ya.",
-    promoTitle: "Promo Bundling Spesial",
-    promoDesc: "Dapatkan diskon ekstra 15% untuk pembelian 2 produk digital sekaligus.",
-    promoCta: "Klaim Promo via WA ",
-    promoMessage: "Halo Admin SolusiLokal.ID, saya mau klaim Promo Bundling. Gimana caranya?"
+const [settings, setSettings] = useState({
+    whatsappnumber: "6282150246420",
+    defaultmessage: "Halo Admin SolusiLokal.ID, saya ingin pesan *{product}*. Tolong diproses ya.",
+    promotitle: "Promo Bundling Spesial",
+    promodesc: "Dapatkan diskon ekstra 15% untuk pembelian 2 produk digital sekaligus.",
+    promocta: "Klaim Promo via WA ",
+    promomessage: "Halo Admin SolusiLokal.ID, saya mau klaim Promo Bundling. Gimana caranya?"
   });
 
   useEffect(() => {
