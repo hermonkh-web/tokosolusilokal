@@ -4,7 +4,7 @@ import {
   Zap, ShieldCheck, CreditCard, Clock, Star, Menu, X, 
   ExternalLink, ChevronRight, TrendingUp, Award,
   LayoutDashboard, Package, Settings, LogOut, Plus, Minus, Edit, Eye, EyeOff, Save, Trash2,
-  Users
+  Users,Lock
 } from 'lucide-react';
 
 import { supabase } from './supabaseClient';
@@ -59,6 +59,85 @@ const Badge = ({ status }) => {
   }
 };
 
+
+// === COMPONENT: Admin PIN Login ===
+const AdminPinLogin = ({ onBack, onSuccess }) => {
+  const [pin, setPin] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setIsLoading(true);
+
+    try {
+      // Memanggil fungsi RPC yang dibuat di Supabase
+      const { data, error } = await supabase.rpc('verify_admin_pin', {
+        input_pin: pin
+      });
+
+      if (error) throw error;
+
+      if (data) {
+        onSuccess(); // PIN Benar
+      } else {
+        setError('PIN salah, silakan coba lagi.');
+        setPin('');
+      }
+    } catch (err) {
+      console.error(err);
+      setError('Terjadi kesalahan koneksi.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-body">
+      <div className="bg-white max-w-sm w-full p-8 rounded-3xl shadow-xl border border-slate-100 animate-in zoom-in-95">
+        <div className="flex justify-center mb-6">
+          <div className="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan">
+            <Lock className="w-8 h-8" />
+          </div>
+        </div>
+        <h2 className="text-2xl font-heading font-bold text-center text-slate-900 mb-2">Akses Admin</h2>
+        <p className="text-center text-slate-500 text-sm mb-8">Masukkan PIN keamanan untuk mengelola sistem toko.</p>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <input
+              type="password"
+              maxLength="6"
+              value={pin}
+              onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))} // Hanya terima angka
+              placeholder="Masukkan PIN"
+              className="w-full text-center tracking-[0.5em] text-2xl px-4 py-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none transition-all"
+              autoFocus
+            />
+          </div>
+          
+          {error && <p className="text-rose-500 text-sm text-center font-medium">{error}</p>}
+          
+          <button
+            type="submit"
+            disabled={isLoading || pin.length < 4}
+            className="w-full py-3.5 bg-slate-900 text-white rounded-xl font-bold hover:bg-brand-cyan shadow-lg shadow-slate-900/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          >
+            {isLoading ? 'Memverifikasi...' : 'Masuk Dashboard'}
+          </button>
+        </form>
+
+        <button 
+          onClick={onBack}
+          className="w-full mt-4 py-3 text-slate-500 text-sm font-medium hover:text-slate-900 transition-colors"
+        >
+          Kembali ke Toko
+        </button>
+      </div>
+    </div>
+  );
+};
 
 // === COMPONENT: Admin Dashboard ===
 const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout }) => {
@@ -434,6 +513,9 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [currentView, setCurrentView] = useState('store'); 
   
+  // TAMBAHKAN STATE PIN DISINI
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false)
+  
 const [settings, setSettings] = useState({
     whatsappnumber: "6282150246420",
     defaultmessage: "Halo Admin SolusiLokal.ID, saya ingin pesan *{product}*. Tolong diproses ya.",
@@ -464,10 +546,30 @@ const [settings, setSettings] = useState({
     else document.body.style.overflow = 'unset';
   }, [selectedProduct, mobileMenuOpen]);
 
-  if (currentView === 'admin') {
-    return <AdminDashboard products={products} setProducts={setProducts} settings={settings} setSettings={setSettings} onLogout={() => setCurrentView('store')} />;
-  }
-
+// UBAH BAGIAN RENDER ADMIN INI
+    if (currentView === 'admin') {
+      if (!isAdminAuthenticated) {
+        return (
+          <AdminPinLogin 
+            onSuccess={() => setIsAdminAuthenticated(true)}
+            onBack={() => setCurrentView('store')}
+          />
+        );
+      }
+      return (
+        <AdminDashboard 
+          products={products} 
+          setProducts={setProducts} 
+          settings={settings} 
+          setSettings={setSettings} 
+          onLogout={() => {
+            setIsAdminAuthenticated(false); // Reset sesi PIN saat logout
+            setCurrentView('store');
+          }} 
+        />
+      );
+    }
+    
   const visibleProducts = products.filter(p => p.isVisible);
 
   return (
