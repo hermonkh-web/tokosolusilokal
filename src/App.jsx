@@ -432,7 +432,7 @@ export default function App() {
     defaultMessage: "Halo Admin SolusiLokal.ID, saya ingin pesan *{product}*. Tolong diproses ya.",
     promoTitle: "Promo Bundling Spesial",
     promoDesc: "Dapatkan diskon ekstra 15% untuk pembelian 2 produk digital sekaligus.",
-    promoCta: "Klaim Promo via WA",
+    promoCta: "Klaim Promo via WA ",
     promoMessage: "Halo Admin SolusiLokal.ID, saya mau klaim Promo Bundling. Gimana caranya?"
   });
 
