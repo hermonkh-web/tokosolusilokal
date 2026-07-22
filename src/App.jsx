@@ -312,11 +312,12 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Nomor WhatsApp Admin (62xxx)</label>
                     <input 
                       type="text" 
-                      value={localSettings.whatsappnumber} // <-- Ubah ke huruf kecil
-                      onChange={e => setLocalSettings({...localSettings, whatsappnumber: e.target.value})} // <-- Ubah ke huruf kecil
+                      value={localSettings.whatsappnumber}
+                      onChange={e => setLocalSettings({...localSettings, whatsappnumber: e.target.value})}
                       className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" 
                     />
                   </div>
+                  <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-2">Pesan WA Default (Produk Biasa)</label>
                     <textarea rows="2" value={localSettings.defaultmessage} onChange={e => setLocalSettings({...localSettings, defaultmessage: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none"></textarea>
                   </div>
@@ -337,11 +338,11 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-2">Teks Tombol CTA</label>
-                      <input type="text" value={localSettings.promoCta} onChange={e => setLocalSettings({...localSettings, promoCta: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
+                      <input type="text" value={localSettings.promocta} onChange={e => setLocalSettings({...localSettings, promocta: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-2">Pesan WA Tujuan (Klaim Promo)</label>
-                      <input type="text" value={localSettings.promoMessage} onChange={e => setLocalSettings({...localSettings, promoMessage: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
+                      <input type="text" value={localSettings.promomessage} onChange={e => setLocalSettings({...localSettings, promomessage: e.target.value})} className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-cyan focus:border-brand-cyan outline-none" />
                     </div>
                   </div>
                </div>
@@ -420,8 +421,7 @@ const AdminDashboard = ({ products, setProducts, settings, setSettings, onLogout
           </div>
         </div>
       )}
-    </div>
-  );
+    </div>);
 };
 
 
@@ -493,7 +493,7 @@ const [settings, setSettings] = useState({
 
       {/* Floating WA Button (Khusus Mobile) */}
       <a 
-        href={getWhatsAppLink(settings.whatsappNumber, "Halo Admin, saya butuh konsultasi produk digital.")} 
+        href={getWhatsAppLink(settings.whatsappnumber, "Halo Admin, saya butuh konsultasi produk digital.")} 
         target="_blank" rel="noreferrer"
         className={`md:hidden fixed bottom-6 right-6 z-[45] bg-emerald-500 text-white p-4 rounded-full shadow-xl shadow-emerald-500/30 transition-transform ${selectedProduct || mobileMenuOpen ? 'scale-0' : 'scale-100 hover:scale-110 active:scale-95'}`}
       >
@@ -514,7 +514,7 @@ const [settings, setSettings] = useState({
             <a href="#cara-beli" className="text-sm font-medium text-slate-700 hover:text-brand-cyan transition-colors">Cara Beli</a>
           </div>
           <div className="hidden md:flex">
-            <a href={getWhatsAppLink(settings.whatsappNumber, "Halo Admin SolusiLokal.ID")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-medium hover:bg-brand-cyan transition-all shadow-md">
+            <a href={getWhatsAppLink(settings.whatsappnumber, "Halo Admin SolusiLokal.ID")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-medium hover:bg-brand-cyan transition-all shadow-md">
               <MessageCircle className="w-4 h-4" /> Hubungi CS
             </a>
           </div>
@@ -619,12 +619,12 @@ const [settings, setSettings] = useState({
                 <TrendingUp className="w-7 h-7 text-brand-yellow" />
               </div>
               <div>
-                <h3 className="font-heading font-bold text-xl md:text-2xl mb-1">{settings.promoTitle}</h3>
-                <p className="text-slate-300 text-sm max-w-xl">{settings.promoDesc}</p>
+                <h3 className="font-heading font-bold text-xl md:text-2xl mb-1">{settings.promotitle}</h3>
+                <p className="text-slate-300 text-sm max-w-xl">{settings.promodesc}</p>
               </div>
             </div>
-            <a href={getWhatsAppLink(settings.whatsappNumber, settings.promoMessage)} target="_blank" rel="noreferrer" className="px-8 py-3.5 rounded-xl bg-white text-slate-900 font-bold hover:bg-slate-100 hover:scale-105 transition-all text-center w-full md:w-auto shrink-0 shadow-lg shadow-white/10">
-              {settings.promoCta}
+            <a href={getWhatsAppLink(settings.whatsappnumber, settings.promomessage)} target="_blank" rel="noreferrer" className="px-8 py-3.5 rounded-xl bg-white text-slate-900 font-bold hover:bg-slate-100 hover:scale-105 transition-all text-center w-full md:w-auto shrink-0 shadow-lg shadow-white/10">
+              {settings.promocta}
             </a>
           </div>
         </div>
@@ -682,7 +682,7 @@ const [settings, setSettings] = useState({
                         Detail
                       </button>
                       <a 
-                        href={product.status === 'out' ? '#' : getWhatsAppLink(settings.whatsappNumber, settings.defaultMessage.replace('{product}', product.name))} 
+                        href={product.status === 'out' ? '#' : getWhatsAppLink(settings.whatsappnumber, settings.defaultmessage.replace('{product}', product.name))} 
                         target={product.status === 'out' ? '_self' : '_blank'} rel="noreferrer" 
                         className={`flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all ${product.status === 'out' ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-900 text-white hover:bg-brand-cyan shadow-lg shadow-slate-900/20'}`} 
                         onClick={(e) => product.status === 'out' && e.preventDefault()}
@@ -871,7 +871,7 @@ const [settings, setSettings] = useState({
               </div>
               
               <a 
-                href={selectedProduct.status === 'out' ? '#' : getWhatsAppLink(settings.whatsappNumber, settings.defaultMessage.replace('{product}', selectedProduct.name))}
+                href={selectedProduct.status === 'out' ? '#' : getWhatsAppLink(settings.whatsappnumber, settings.defaultmessage.replace('{product}', selectedProduct.name))}
                 target={selectedProduct.status === 'out' ? '_self' : '_blank'} rel="noreferrer"
                 className={`w-full py-4 rounded-2xl font-bold text-lg flex items-center justify-center gap-2 transition-all ${
                   selectedProduct.status === 'out' ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-brand-cyan text-white hover:bg-cyan-600 shadow-xl shadow-cyan-500/30 hover:scale-[1.02]'
